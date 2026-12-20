@@ -1,3 +1,8 @@
+/* Font Awesome 7 makes every icon 1.25em wide; keep the natural widths of version 6. */
+:root {
+  --fa-width: auto;
+}
+
 /* ── Navbar style link ── */
 .nav__style-link {
     color: inherit;

@@ -1,5 +1,5 @@
 baseURL = 'https://linushuan.github.io/blog/sim/'
-languageCode = 'en'
+locale = 'en'
 title = "Linuk Note's"
 layoutDir = "layouts-sim"
 theme = 'anatole'
