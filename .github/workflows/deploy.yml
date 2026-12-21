@@ -25,10 +25,17 @@ jobs:
           echo "$(pwd)/dart-sass" >> $GITHUB_PATH
 
       - name: Build Both Themes
+        id: build
         run: |
+          set -o pipefail
           rm -rf public
-          hugo --config hugo-ani.toml --configDir config-ani
-          hugo --config hugo-sim.toml --cleanDestinationDir=false
+          hugo --config hugo-ani.toml --configDir config-ani 2>&1 | tee "$RUNNER_TEMP/hugo-ani.log"
+          hugo --config hugo-sim.toml --cleanDestinationDir=false 2>&1 | tee "$RUNNER_TEMP/hugo-sim.log"
+
+      # Puts Hugo's errors and warnings at the top of the run page and in the job summary.
+      - name: Report Hugo Errors and Warnings
+        if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
+        run: python3 .github/report-hugo-log.py "$RUNNER_TEMP/hugo-ani.log" "$RUNNER_TEMP/hugo-sim.log"
 
       - name: Create Root Redirect
         run: |
