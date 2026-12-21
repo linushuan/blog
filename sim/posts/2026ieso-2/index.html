@@ -429,12 +429,38 @@
           </a>
           <script>
           (function() {
-            var p = window.location.pathname;
+            
+            
+            
             var btn = document.getElementById('nav-style-btn');
             if (!btn) return;
-            btn.href = p.indexOf('/ani/') !== -1
-              ? '/blog/sim/'
-              : '/blog/ani/';
+            var ani = '/blog/ani/', sim = '/blog/sim/';
+            var target, seq = 0;
+            function resolve() {
+              var p = window.location.pathname;
+              var from = p.indexOf(ani) === 0 ? ani : p.indexOf(sim) === 0 ? sim : '';
+              var home = from === ani ? sim : ani;
+              var rest = from ? p.slice(from.length) : '';
+              var id = ++seq;
+              btn.href = home;
+              function find(r) {
+                if (!r || id !== seq) return Promise.resolve(home);
+                var url = home + r;
+                var parent = r.slice(0, r.lastIndexOf('/', r.length - 2) + 1);
+                return fetch(url, { method: 'HEAD' })
+                  .then(function(res) { return res.ok; }, function() { return false; })
+                  .then(function(ok) { return ok ? url : find(parent); });
+              }
+              target = find(rest).then(function(u) { if (id === seq) btn.href = u; return u; });
+            }
+            resolve();
+            window.addEventListener('pjax:complete', resolve);
+            btn.addEventListener('click', function(e) {
+              if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              target.then(function(u) { window.location.href = u; });
+            });
           })();
           </script>
         </li>
