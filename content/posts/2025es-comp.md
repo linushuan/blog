@@ -1,5 +1,5 @@
 ---
-title: "地科能競" # 標題
+title: "2025 地球科學能力競賽" # 標題
 date: 2025-03-19T10:35:39+08:00 # 發布時間
 draft: false # 草稿
 description: "從 hackmd 搬過來的心得" # ani 摘要
@@ -82,4 +82,6 @@ cover: "ruri.jpg"     # Reimu
 
 > 2026 年更 其實我那個時候筆試寫超好 因為口試順序是照筆試成績排的(可能要讓成績快點出來?) 原來一年級的我有這等運氣實力
 
+{{% ani %}}
 <small>cover from: 琉璃的寶石</small>
+{{% /ani %}}

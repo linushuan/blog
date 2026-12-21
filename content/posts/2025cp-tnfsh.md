@@ -1,5 +1,5 @@
 ---
-title: "2025資訊校內能競" # 標題
+title: "2025 資訊校內能競" # 標題
 date: 2025-10-02T19:25:26+08:00 # 發布時間
 draft: false # 草稿
 description: "2025TNFSH校內資訊能競" # ani 摘要
@@ -450,5 +450,6 @@ bonus3: 我有一筆CE是因為max(long long, 0)可惡
 - 記分板:
 ![圖片](https://hackmd.io/_uploads/SyP--Dlilg.png)
 
-
+{{% ani %}}
 <small>cover from: 我推的孩子</small>
+{{% /ani %}}
