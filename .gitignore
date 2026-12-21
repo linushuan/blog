@@ -1,3 +1,10 @@
 .posts-autopush-msg.txt
 scripts/
 public/
+
+# Hugo writes these on every build. CI compiles SCSS with Dart Sass and never reads the cache.
+.hugo_build.lock
+resources/_gen/
+
+# Local contest timer session, not part of the blog
+.contest-log/
