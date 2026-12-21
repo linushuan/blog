@@ -249,4 +249,6 @@ magma mixing 岩漿混合 -> 看不出有多種岩漿\
 magma mingling 岩漿混和 -> 看得出\
 熔積岩: **沉積物** 與岩漿混合冷卻
 
+{{% ani %}}
 <small>圖片來源:https://konosuba.com/</small>
+{{% /ani %}}

@@ -100,5 +100,7 @@ uh? 13 名喔 介於一個比預期好但又沒有很好的成績\
 
 ![分數曲線圖](../pictures/2026nhspc-me.png)
 
+{{% ani %}}
 btw 晚上追番追一追就被貓貓煞到了\
 <small> cover from: 藥師少女的獨語 第三季</small>
+{{% /ani %}}
