@@ -651,6 +651,11 @@ injector:
     .chroma .py {
       color: var(--highlight-foreground) !important;
     }
+    /* Keep the round, glowing avatar that reimu dropped in v0.16.2. */
+    .sidebar-author img {
+      border-radius: 50%;
+      box-shadow: 0 0 15px 5px var(--color-red-6-shadow);
+    }
     </style>
   body_begin: # Inject code snippet right after <body>
   body_end:
