@@ -88,7 +88,7 @@ D" 是鄰近外地核的地函層\
 岩漿中擁有許多不同的岩石礦物\
 每種不同的礦物都有其特定的熔點
 
-![bowen](https://i.imgur.com/HrORxNd.png)
+![bowen](../pictures/igneous-bowen.jpg)
 
 在不連續序列中其結晶先後順序受到鐵鎂含量以及晶體結構的影響\
 以下舉例說明:
