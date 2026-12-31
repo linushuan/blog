@@ -711,7 +711,7 @@ player:
       autoplay: true
       loop: all
       order: list
-      preload: auto
+      preload: none # download a song only when it plays; autoplay still works
       volume: 0.7
       mutex: true
       listFolded: true
