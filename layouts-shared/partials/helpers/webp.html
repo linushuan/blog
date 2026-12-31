@@ -1,0 +1,31 @@
+{{- /*
+  Builds a WebP copy of a local image and returns its URL; the original stays where it is.
+  src     image path as written in front matter or params ("a.png", "/blog/ani/music/a.png")
+  height  optional: scale down to this height in pixels
+  widths  optional: also build these widths and return them as "srcset"
+  lossless  optional: keep every pixel of a PNG, for screenshots with text
+  Returns a dict: src, srcset. Remote images, SVG, GIF, and files that are missing,
+  unreadable or already smaller than their WebP copy keep their original URL.
+*/ -}}
+{{- $url := .src | relURL -}}
+{{- $out := dict "src" $url "srcset" "" -}}
+{{- $base := "" | relURL -}}
+{{- $height := .height | default 0 -}}
+{{- $widths := .widths | default slice -}}
+{{- $lossless := and .lossless (strings.HasSuffix (lower $url) ".png") -}}
+{{- if and (strings.HasPrefix $url $base) (findRE `(?i)\.(png|jpe?g|webp)$` $url) -}}
+  {{- with resources.Get (printf "site/%s" (strings.TrimPrefix $base $url)) -}}
+    {{- $img := . -}}
+    {{- /* A bad image must not stop the deploy: warn and use the original. */ -}}
+    {{- with try (partial "helpers/webpVariants.html" (dict "img" $img "height" $height "widths" $widths "url" $url "lossless" $lossless)) -}}
+      {{- with .Err -}}
+        {{- warnf "Image %s is served unoptimized: %s" $url . -}}
+      {{- else -}}
+        {{- $out = .Value -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- warnf "Image not found: %s" $url -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

@@ -1,0 +1,11 @@
+{{- /* Same markup as Hugo's default; a local picture is served as WebP at its full size,
+     without loss when it is a PNG. */ -}}
+{{- $src := .Destination -}}
+{{- if not (urls.Parse $src).IsAbs -}}
+  {{- $path := path.Join .Page.RelPermalink $src -}}
+  {{- $src = (partial "helpers/webp.html" (dict "src" $path "lossless" true)).src -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"
+{{- with .Title }} title="{{ . }}"{{ end -}}
+{{- range $k, $v := .Attributes -}}{{- if $v }} {{ printf "%s=%q" $k $v | safeHTMLAttr }}{{ end -}}{{- end }}>
+{{- /**/ -}}

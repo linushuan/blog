@@ -1,0 +1,27 @@
+{{- /* Called by helpers/webp.html, which catches errors. */ -}}
+{{- $img := .img -}}
+{{- $format := cond .lossless "webp lossless" "webp q90 lanczos" -}}
+{{- if and .height (gt $img.Height .height) -}}
+  {{- $format = printf "resize x%d %s" .height $format -}}
+{{- end -}}
+{{- $full := $img | images.Filter (slice images.AutoOrient (images.Process $format)) -}}
+{{- $src := $full.RelPermalink -}}
+{{- if ge (len $full.Content) (len $img.Content) -}}
+  {{- $src = .url -}}
+{{- end -}}
+{{- $srcset := slice -}}
+{{- range .widths -}}
+  {{- if lt . $full.Width -}}
+    {{- $v := $img | images.Filter (slice images.AutoOrient (images.Process (printf "resize %dx webp q90 lanczos" .))) -}}
+    {{- $srcset = $srcset | append (dict "url" $v.RelPermalink "w" $v.Width "h" $v.Height) -}}
+  {{- end -}}
+{{- end -}}
+{{- $set := slice -}}
+{{- if $srcset -}}
+  {{- /* These images fill a box about 3:2 with object-fit: cover, so a wide image needs more
+         pixels than the box is wide. Declare the width it can really cover. */ -}}
+  {{- range $srcset | append (dict "url" $src "w" $full.Width "h" $full.Height) -}}
+    {{- $set = $set | append (printf "%s %dw" .url (int (math.Min .w (mul .h 1.5)))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return dict "src" $src "srcset" (delimit $set ", ") -}}

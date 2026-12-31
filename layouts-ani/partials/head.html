@@ -1,4 +1,4 @@
-{{- /* Copy of the reimu v0.16.2 partial; only .Params.description is replaced by .Description (deprecated in Hugo 0.169). Delete this file once upstream switches. */ -}}
+{{- /* Copy of the reimu v0.16.2 partial; .Params.description is replaced by .Description (deprecated in Hugo 0.169), and the KaTeX stylesheet loads only when KaTeX is on. */ -}}
 <meta charset="utf-8" />
 <meta
   name="viewport"
@@ -135,7 +135,9 @@
 <!-- photo-swipe -->
 {{- partial "helpers/cdnCss.html" (dict "name" "photoswipe" "ctx" . "async" true) -}}
 <!-- katex -->
-{{- partial "helpers/cdnCss.html" (dict "name" "katex" "ctx" . "async" true) -}}
+{{- if .Site.Params.math.katex.enable -}}
+  {{- partial "helpers/cdnCss.html" (dict "name" "katex" "ctx" . "async" true) -}}
+{{- end -}}
 <!-- waline -->
 {{- if and .Site.Params.waline.enable .Site.Params.waline.serverURL -}}
   {{- partial "helpers/cdnCss.html" (dict "name" "waline" "ctx" .) -}}

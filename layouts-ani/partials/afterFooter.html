@@ -417,6 +417,15 @@
 
 {{- if $params.player.aplayer.enable -}}
   {{- if not $params.player.meting.enable -}}
+    {{- /* The player shows covers at 66px; 200px keeps them sharp on 3x screens. */ -}}
+    {{- $audio := slice -}}
+    {{- range $params.player.aplayer.options.audio -}}
+      {{- $track := . -}}
+      {{- with .cover -}}
+        {{- $track = merge $track (dict "cover" (partial "helpers/webp.html" (dict "src" . "height" 200)).src) -}}
+      {{- end -}}
+      {{- $audio = $audio | append $track -}}
+    {{- end -}}
     <script>
     var setupAPlayer = () => {
       if (!{{ $params.player.disable_on_mobile | default false }} || !window.matchMedia('(max-width: 768px)').matches) {
@@ -435,7 +444,7 @@
         new APlayer({
             theme: "var(--color-link)",
             container: document.getElementById('aplayer'),
-            audio: JSON.parse({{ $params.player.aplayer.options.audio | jsonify }}) || [],
+            audio: JSON.parse({{ $audio | jsonify }}) || [],
             fixed: window.matchMedia('(max-width: 768px)').matches ? true : ({{ $params.player.aplayer.options.fixed }} || false),
             autoplay: {{ $params.player.aplayer.options.autoplay }} || false,
             loop: '{{ $params.player.aplayer.options.loop }}' || 'all',

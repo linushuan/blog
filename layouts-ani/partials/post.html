@@ -1,4 +1,4 @@
-{{- /* Copy of the reimu v0.16.2 partial; only .Params.description is replaced by .Description (deprecated in Hugo 0.169). Delete this file once upstream switches. */ -}}
+{{- /* Copy of the reimu v0.16.2 partial; .Params.description is replaced by .Description (deprecated in Hugo 0.169), and covers go through helpers/webp.html. */ -}}
 {{- $page := .page -}}
 {{- $index := .index -}}
 {{- $ctx := .ctx -}}
@@ -43,8 +43,10 @@
       {{ end }}"
     >
       {{- if and $page.Params.cover (not (hasPrefix $page.Params.cover "rgb")) -}}
+        {{- $img := partial "helpers/webp.html" (dict "src" $page.Params.cover "widths" (slice 480 800 1200)) -}}
         <img
-          data-src="{{ $page.Params.cover | relURL }}"
+          data-src="{{ $img.src }}"
+          {{ with $img.srcset }}data-srcset="{{ . }}"{{ end }}
           data-sizes="auto"
           alt="{{ .Title }}"
           class="lazyload"
@@ -52,15 +54,19 @@
       {{- else -}}
         {{- $cover := partial "helpers/randomCover.html" $ctx -}}
         {{- if $cover -}}
+          {{- $img := partial "helpers/webp.html" (dict "src" $cover "widths" (slice 480 800 1200)) -}}
           <img
-            data-src="{{ $cover | relURL }}"
+            data-src="{{ $img.src }}"
+            {{ with $img.srcset }}data-srcset="{{ . }}"{{ end }}
             data-sizes="auto"
             alt="{{ $page.Title }}"
             class="lazyload"
           />
         {{- else -}}
+          {{- $img := partial "helpers/webp.html" (dict "src" $ctx.Site.Params.banner "widths" (slice 480 800 1200)) -}}
           <img
-            data-src="{{ $ctx.Site.Params.banner | relURL }}"
+            data-src="{{ $img.src }}"
+            {{ with $img.srcset }}data-srcset="{{ . }}"{{ end }}
             data-sizes="auto"
             alt="{{ $page.Title }}"
             class="lazyload"

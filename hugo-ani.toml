@@ -39,3 +39,20 @@ hasCJKLanguage = true
     [markup.goldmark.extensions.passthrough.delimiters]
       block = [["\\[", "\\]"], ["$$", "$$"]]
       inline = [["\\(", "\\)"], ["$", "$"]]
+
+# Lets the templates resize images at build time. Paths under assets/site/ equal the site's URL paths.
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "static"
+  target = "assets/site"
+[[module.mounts]]
+  source = "content/posts/pictures"
+  target = "assets/site/posts/pictures"
+[[module.mounts]]
+  source = "layouts-ani"
+  target = "layouts"
+[[module.mounts]]
+  source = "layouts-shared"
+  target = "layouts"

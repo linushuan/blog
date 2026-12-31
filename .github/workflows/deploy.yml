@@ -24,6 +24,15 @@ jobs:
           curl -L https://github.com/sass/dart-sass/releases/download/1.77.1/dart-sass-1.77.1-linux-x64.tar.gz | tar -xz
           echo "$(pwd)/dart-sass" >> $GITHUB_PATH
 
+      # Hugo resizes the images while it builds (layouts-shared/partials/helpers/webp.html).
+      # If this step fails, the site still deploys; only wide-gamut images may look slightly different.
+      - name: Convert Wide-Gamut Images to sRGB
+        continue-on-error: true
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pillow"
+          "$RUNNER_TEMP/pillow/bin/pip" install --quiet pillow==13.0.0
+          "$RUNNER_TEMP/pillow/bin/python" .github/images-to-srgb.py static content/posts/pictures
+
       - name: Build Both Themes
         id: build
         run: |

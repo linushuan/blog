@@ -9,7 +9,7 @@
     <div class="sidebar__introduction">
       <img
         class="sidebar__introduction-profileimage"
-        src="{{ .Site.Params.profilePicture | relURL }}"
+        src="{{ (partial "helpers/webp.html" (dict "src" .Site.Params.profilePicture)).src }}"
         alt="profile picture"
       />
       {{ if .IsHome }}
